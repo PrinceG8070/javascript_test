@@ -1,0 +1,44 @@
+<!doctype html>
+<head>
+    <meta charset="UTF-8">
+    <title>
+        index1
+    </title>
+</head>
+<body>
+    <h2>
+        API implement
+    </h2>
+    <button id="fetch-btn">click to get data</button>
+    <div id="user-list"></div>
+
+    <script>
+        const myButton = document.getElementById('fetch-btn');
+        const listContainer = document.getElementById('user-list');
+
+        myButton.addEventListener('click', function(){
+            fetch('http://jsonplaceholder.typicode.com/users')
+                .then(function(response){
+                    return response.json();
+                })
+                .then(function(user){
+                    let htmlcards='';
+                    for(let i=0; i<user.length; i++)
+                    {
+                        let currentUser = user[i];
+                        htmlcards += `
+                            <div class="user-card">
+                                <h3>${currentUser.name}</h3>
+                                <p>Email: ${currentUser.email}</p>
+                            </div>
+                        `;
+                        listContainer.innerHTML = htmlcards;
+                    }
+                })
+                .catch(function(error)
+            {
+                console.error('something went wrong: ',error);
+            });
+        });
+    </script>
+</body>

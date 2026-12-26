@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+    <head>
+        <title>
+            minimum number
+        </title>
+    </head>
+    <body>
+        <label>Enter the num you want to check is min: </label>
+        <input type="text" id="num" placeholder="example: 10,34,5,7,2,100">
+        <button onclick="min_num()" >min_num</button>
+        <p id="result"></p>
+        <script>
+            
+            
+            function min_num()
+            {
+                let input=document.getElementById("num").value;
+                let nums=input.split(",").map(Number);
+                let min=nums[0];
+                for(let i=1; i<nums.length;i++)
+                {
+                    if(nums[i]<min)
+                {
+                    min=nums[i];
+                }
+
+                }
+                console.log(`min no. is ${min}`);
+                
+                document.getElementById("result").innerHTML="minimum no. is "+ min
+
+
+            }
+            
+        </script>
+        
+
+    </body>
+</html>

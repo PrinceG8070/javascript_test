@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+    <head>
+        <title>
+            reverse a string
+        </title>
+    </head>
+    <body>
+        <button onclick="rev_str()">rever_str</button>
+        <p id="result" ></p>
+        <script>
+            function rev_str()
+            {
+                let s=["p","r","i","n","c","e"];
+                let rev="";
+                for(let i=s.length-1;i>=0;i--)
+            {
+                rev=rev+s[i];
+            
+            }
+                document.getElementById("result").innerHTML="Rever str: "+rev;
+
+                
+            }
+        </script>
+    </body>
+</html>

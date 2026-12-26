@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+    <title>Reverse a String</title>
+</head>
+
+<body>
+
+<label>Enter a string:</label>
+<input type="text" id="text">
+
+<button onclick="rev_str()">Reverse</button>
+
+<p id="result"></p>
+
+<script>
+function rev_str()
+{
+    let s = document.getElementById("text").value; // get user input
+    let rev = "";
+
+    for(let i = s.length - 1; i >= 0; i--)
+    {
+        rev = rev + s[i];
+    }
+
+    document.getElementById("result").innerHTML = "Reverse string: " + rev;
+}
+</script>
+
+</body>
+</html>
